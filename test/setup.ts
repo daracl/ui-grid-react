@@ -1,5 +1,5 @@
-import { afterEach } from 'vitest';
 import { cleanup } from '@testing-library/react';
+import { afterEach } from 'vitest';
 
 // jsdom에는 Canvas 텍스트 측정과 실제 레이아웃이 없다.
 HTMLCanvasElement.prototype.getContext = (() => ({

@@ -1,0 +1,8 @@
+# 의존성의 설치 스크립트(postinstall 등) 중 실행을 허용할 패키지
+allowBuilds:
+  esbuild: true
+  "@parcel/watcher": true
+
+# 같은 조직의 패키지(@daracl/*)는 배포 직후에도 설치할 수 있게 한다(기본은 공개 후 1일 대기)
+minimumReleaseAgeExclude:
+  - "@daracl/*"

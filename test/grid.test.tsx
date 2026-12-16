@@ -1,7 +1,8 @@
-import { createRef, StrictMode } from 'react';
+import type { DaraGridHandle } from '../src';
 import { act, fireEvent, render } from '@testing-library/react';
+import { createRef, StrictMode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { DaraGrid, DaraGridColumn, type DaraGridHandle } from '../src';
+import { DaraGrid, DaraGridColumn } from '../src';
 
 const fields = [{ name: 'name', label: '이름', width: 140, editable: true }];
 const rows = () => [

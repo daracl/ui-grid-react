@@ -5,10 +5,10 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 export type GridOptionInput<T> = T extends (...args: any[]) => any
   ? T
   : T extends readonly unknown[]
-  ? T
-  : T extends object
-  ? { [K in keyof T]?: GridOptionInput<T[K]> }
-  : T;
+    ? T
+    : T extends object
+      ? { [K in keyof T]?: GridOptionInput<T[K]> }
+      : T;
 
 export type GridFieldOption = Omit<Partial<FieldItem>, 'children' | 'renderer' | 'editRenderer'> & {
   children?: GridFieldOption[];

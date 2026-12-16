@@ -27,9 +27,7 @@ function App() {
         <button
           onClick={() =>
             gridRef.current?.run((grid) =>
-              grid.addItems([{ id: crypto.randomUUID(), name: '새 사용자', team: '개발', age: 20 }]),
-            )
-          }
+              grid.addItems([{ id: crypto.randomUUID(), name: '새 사용자', team: '개발', age: 20 }]))}
         >
           행 추가
         </button>
@@ -54,7 +52,12 @@ function App() {
         <DaraGridColumn name="age" label="나이" width={100} align="right" sort />
       </DaraGrid>
       <footer>
-        전체 {items.length}행 · 체크 {checked.length}행 · 이름 셀을 더블클릭해 편집하세요.
+        전체
+        {' '}
+        {items.length}
+        행 · 체크
+        {checked.length}
+        행 · 이름 셀을 더블클릭해 편집하세요.
       </footer>
     </main>
   );

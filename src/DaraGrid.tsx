@@ -1,8 +1,8 @@
+import type { DaraGridHandle, DaraGridOptions, DaraGridProps, GridOptions, RowId } from './types';
 import { DaraGrid as CoreDaraGrid } from '@daracl/grid';
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { buildColumns } from './DaraGridColumn';
 import { equal, snapshot } from './options';
-import type { DaraGridHandle, DaraGridOptions, DaraGridProps, GridOptions, RowId } from './types';
 
 const DOM_EVENTS = ['click', 'keyup', 'focusout', 'change', 'paste', 'drop'] as const;
 const EMPTY_ITEMS: GridOptions['items'] = [];
@@ -164,13 +164,13 @@ export const DaraGrid = forwardRef<DaraGridHandle, DaraGridProps>(function DaraG
         const events = { ...input.dataSource.events };
         const withSync =
           <T,>(callback: ((event: T) => unknown) | undefined) =>
-          (event: T) => {
-            try {
-              return callback?.(event);
-            } finally {
-              scheduleSync();
-            }
-          };
+            (event: T) => {
+              try {
+                return callback?.(event);
+              } finally {
+                scheduleSync();
+              }
+            };
         input.dataSource = {
           ...input.dataSource,
           events: {

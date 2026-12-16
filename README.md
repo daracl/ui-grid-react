@@ -8,16 +8,16 @@
 
 ```sh
 # ui-grid에서 배포 산출물이 없거나 소스를 변경한 경우
-npm run build
+pnpm run build
 
 # ui-grid-react에서
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 `dev`가 출력하는 로컬 URL을 열면 테마 전환, 셀 편집, 행 추가, 체크, 그룹 보기, CSV 예제를 확인할 수 있습니다. 개발 포트는 Vite가 선택합니다.
 
-현재 `@daracl/grid`는 Vue 모듈과 같이 `file:../ui-grid` 의존성입니다. 다른 위치의 체크아웃은 `npm install /path/to/ui-grid`로 지정할 수 있습니다. 레지스트리 배포 전에는 검증한 코어 버전 범위로 의존성을 바꾸고 다시 빌드·검증해야 합니다. 아직 레지스트리에 게시하지 않았습니다.
+현재 `@daracl/grid`는 Vue 모듈과 같이 `file:../ui-grid` 의존성입니다. 다른 위치의 체크아웃은 `pnpm add /path/to/ui-grid`로 지정할 수 있습니다. 레지스트리 배포 전에는 검증한 코어 버전 범위로 의존성을 바꾸고 다시 빌드·검증해야 합니다. 아직 레지스트리에 게시하지 않았습니다.
 
 ## 기본 사용
 
@@ -94,10 +94,11 @@ gridRef.current?.syncState();
 ## 검증과 빌드
 
 ```sh
-npm run typecheck
-npm test
-npm run build
-npm run build:example
+pnpm lint            # ESLint + Stylelint (@daracl/lint-config). 자동 수정은 pnpm lint:fix
+pnpm run typecheck
+pnpm test
+pnpm run build
+pnpm run build:example
 ```
 
 ESM/CJS, 타입 선언, 코어 스타일을 `dist`에 생성합니다. React와 코어 엔진은 번들 외부 의존성으로 유지합니다. 테스트는 실제 코어를 jsdom에 마운트하며 Canvas 측정만 보완합니다. 실제 브라우저 레이아웃, 스크롤, 포인터 드래그, 다운로드 결과의 시각 검증은 별도입니다.

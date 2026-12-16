@@ -23,7 +23,7 @@ export function equal(a: unknown, b: unknown, seen = new WeakMap<object, object>
   seen.set(a, b);
   const keys = Object.keys(a);
   return (
-    keys.length === Object.keys(b).length &&
-    keys.every((key) => Object.prototype.hasOwnProperty.call(b, key) && equal(a[key], b[key], seen))
+    keys.length === Object.keys(b).length
+    && keys.every((key) => Object.prototype.hasOwnProperty.call(b, key) && equal(a[key], b[key], seen))
   );
 }

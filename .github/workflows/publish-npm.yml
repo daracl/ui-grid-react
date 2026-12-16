@@ -17,12 +17,12 @@ jobs:
     outputs:
       changed: ${{ steps.version.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           path: ui-grid-react
           fetch-depth: 2
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '24'
       - name: Compare package versions with the previous commit
@@ -59,14 +59,23 @@ jobs:
     env:
       NPM_AUTH_MODE: ${{ vars.NPM_AUTH_MODE || 'oidc' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: daracl/ui-grid-react
           path: ui-grid-react
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      # Node 를 먼저 준비하고 pnpm 을 설치한다(pnpm/action-setup v6 권장 순서).
+      # setup-node 는 packageManager(pnpm) 를 보고 캐시를 켜는데 그 시점에는 pnpm 이 없어 실패하므로 끈다.
+      - uses: actions/setup-node@v5
         with:
           node-version: '24'
+          package-manager-cache: false
+      # pnpm 버전은 package.json 의 packageManager 를 따른다
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: ui-grid-react/package.json
+          cache: true
+          cache_dependency_path: ui-grid-react/pnpm-lock.yaml
       - name: Validate authentication mode
         shell: bash
         run: |
@@ -74,6 +83,7 @@ jobs:
             oidc|token) ;;
             *) echo 'NPM_AUTH_MODE must be oidc or token.' >&2; exit 1 ;;
           esac
+      # npm 은 배포(Trusted Publishing)에만 쓴다
       - name: Set up npm
         run: |
           npm install --global npm@11.19.0
@@ -81,13 +91,19 @@ jobs:
           npm --version
       - name: Install dependencies
         working-directory: ui-grid-react
-        run: npm ci
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        working-directory: ui-grid-react
+        run: pnpm lint
+      - name: Type check
+        working-directory: ui-grid-react
+        run: pnpm run typecheck
       - name: Test
         working-directory: ui-grid-react
-        run: npm test
+        run: pnpm test
       - name: Build
         working-directory: ui-grid-react
-        run: npm run build
+        run: pnpm run build
       - name: Publish with Trusted Publishing
         if: env.NPM_AUTH_MODE == 'oidc'
         working-directory: ui-grid-react
