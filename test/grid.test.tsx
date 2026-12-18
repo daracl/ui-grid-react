@@ -69,6 +69,39 @@ describe('React와 실제 그리드 엔진 연동', () => {
     expect(ref.current!.grid!.getFields().map((field) => field.name)).toContain('name');
   });
 
+  it('트리 행 이동 옵션(draggable·allowChangeParent)을 코어에 전달하고 같은 옵션이면 재생성하지 않는다', () => {
+    const ref = createRef<DaraGridHandle>();
+    const draggable = vi.fn(() => true);
+    const body = { rowMove: { enabled: true, dragHandle: 'name', allowChangeParent: true, draggable } };
+    const treeFields = [{ name: 'name', label: '이름', width: 200, renderer: { type: 'tree' } }];
+    const items = [{ id: 'a', name: 'A', children: [{ id: 'a1', name: 'A1' }] }];
+    const tree = { expandDepth: 2 };
+    const view = render(<DaraGrid ref={ref} fields={treeFields} items={items} rowIdField="id" tree={tree} body={body} />);
+    const grid = ref.current!.grid!;
+    const rowMove = grid.getOptions().body.rowMove!;
+    expect(rowMove.allowChangeParent).toBe(true);
+    expect(rowMove.draggable).toBe(draggable);
+    expect(grid.getAllItems().map((item) => item.name)).toEqual(['A', 'A1']);
+
+    view.rerender(
+      <DaraGrid ref={ref} fields={treeFields} items={items} rowIdField="id" tree={{ ...tree }} body={{ rowMove: { ...body.rowMove } }} />,
+    );
+    expect(ref.current!.grid).toBe(grid);
+  });
+
+  it('renderer 에 switch 를 지정하면 보기 전용 switch 로 그린다', () => {
+    const view = render(
+      <DaraGrid
+        editable
+        fields={[{ name: 'use', label: '사용', width: 100, renderer: { type: 'switch', trueValue: 'Y', falseValue: 'N' } }]}
+        items={[{ id: 'a', use: 'Y' }]}
+      />,
+    );
+    const slider = view.container.querySelector<HTMLElement>('.dg-body td:not(.dg-aside) .dg-slider')!;
+    expect(slider.classList.contains('dg-readonly')).toBe(true);
+    expect(slider.classList.contains('dg-checked')).toBe(true);
+  });
+
   it('체크 props와 ref 작업의 상태 변경을 동기화한다', () => {
     const ref = createRef<DaraGridHandle>();
     const checked = vi.fn();

@@ -46,6 +46,21 @@ button:hover {
 footer {
   margin-top: 16px;
 }
+.example {
+  margin-top: 40px;
+}
+.example h2 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+.example p {
+  font-size: 14px;
+}
+.example label {
+  display: block;
+  margin: 12px 0;
+  font-size: 14px;
+}
 @media (max-width: 600px) {
   main {
     padding: 20px 12px;
