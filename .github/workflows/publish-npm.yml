@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
+          # packageManager(pnpm) 를 보고 캐시를 켜면 pnpm 이 없어 실패하므로 끈다
+          package-manager-cache: false
       - name: Compare package versions with the previous commit
         id: version
         working-directory: ui-grid-react
