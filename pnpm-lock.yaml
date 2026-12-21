@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@daracl/grid':
-        specifier: 1.0.2
-        version: 1.0.2(sass@1.109.0)
+        specifier: 1.0.3
+        version: 1.0.3(sass@1.109.0)
     devDependencies:
       '@daracl/lint-config':
         specifier: 0.0.7
@@ -325,8 +325,8 @@ packages:
     resolution: {integrity: sha512-vbf8Fo9TBdnAP+yoPVh98gRIxTlevradG6e8g2oTR6Q6F8HMktUbjETYhoEFte90YDs0NHnUELGCC9GLa+ZaPQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
-  '@daracl/grid@1.0.2':
-    resolution: {integrity: sha512-ZC8GdVtpDeW0TEYkDOLISAsWnAeT+Vc8MqJQ1tpAias+tUSk09HDoCT5rjUb8KbCdABvg2AbhUjlSnwFMe5mqQ==}
+  '@daracl/grid@1.0.3':
+    resolution: {integrity: sha512-8taTswOIOWdDpHfMaSFN2ka3gjy9NcuJLd2qHeg3H9qWLRX8+r1CNlEe1Ddch+oFsIgUoPsTaYsLM/lA5PfGXA==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
   '@daracl/lint-config@0.0.7':
@@ -2074,7 +2074,7 @@ snapshots:
 
   '@daracl/core@0.0.15': {}
 
-  '@daracl/grid@1.0.2(sass@1.109.0)':
+  '@daracl/grid@1.0.3(sass@1.109.0)':
     dependencies:
       '@daracl/core': 0.0.15
       '@daracl/ui-style': 0.0.8(sass@1.109.0)
