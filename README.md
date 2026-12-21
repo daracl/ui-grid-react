@@ -19,6 +19,17 @@ pnpm run dev
 
 현재 `@daracl/grid`는 Vue 모듈과 같이 `file:../ui-grid` 의존성입니다. 다른 위치의 체크아웃은 `pnpm add /path/to/ui-grid`로 지정할 수 있습니다. 레지스트리 배포 전에는 검증한 코어 버전 범위로 의존성을 바꾸고 다시 빌드·검증해야 합니다. 아직 레지스트리에 게시하지 않았습니다.
 
+### 로컬 코어 반영
+
+형제 폴더 `../ui-grid`의 변경을 이 저장소에서 확인하려면 다음 명령을 사용합니다. 코어 배포 대상(`files`: dist, style)과 `package.json`을 `node_modules/@daracl/grid`에 복사하며, 의존성은 다시 설치하지 않습니다.
+
+```sh
+pnpm run sync:grid               # ui-grid 빌드 후 복사
+pnpm run sync:grid --skip-build  # 이미 빌드된 ui-grid 산출물만 복사
+pnpm run build:sync              # sync:grid 후 이 패키지 빌드
+pnpm install --force             # 잠금 파일의 버전으로 복원
+```
+
 ## 기본 사용
 
 ```tsx

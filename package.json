@@ -64,6 +64,8 @@
     "test": "vitest run",
     "build": "vite build && tsc -p tsconfig.build.json",
     "build:example": "vite build --config example/vite.config.ts",
+    "sync:grid": "node scripts/sync-grid.mjs",
+    "build:sync": "pnpm run sync:grid && pnpm run build",
     "lint": "pnpm run --parallel --no-bail \"/^lint:(code|styles)$/\"",
     "lint:fix": "pnpm run --parallel --no-bail \"/^lint:(code|styles)$/\" --fix",
     "lint:code": "eslint .",

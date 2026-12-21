@@ -9,7 +9,7 @@ export default daracl(
     autoImport: false,
     ignores: ['example/dist/**', 'coverage/**'],
     browser: ['src/**', 'test/**', 'example/src/**'],
-    node: ['*.{js,mjs,cjs,ts,mts,cts}', 'example/vite.config.ts', 'test/**'],
+    node: ['*.{js,mjs,cjs,ts,mts,cts}', 'example/vite.config.ts', 'scripts/**', 'test/**'],
     // 2칸, 작은따옴표, 세미콜론
     format: {
       quotes: 'single',
