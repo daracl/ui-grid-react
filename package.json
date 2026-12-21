@@ -4,6 +4,14 @@
   "description": "React components for @daracl/grid",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/daracl/ui-grid-react.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "main": "./dist/grid-react.cjs",
   "module": "./dist/grid-react.js",
   "types": "./dist/index.d.ts",
