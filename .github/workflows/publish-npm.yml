@@ -98,6 +98,10 @@ jobs:
           npm install --global npm@11.19.0
           node --version
           npm --version
+      # 저장소의 .npmrc 는 @daracl 을 로컬 npm 저장소(127.0.0.1)로 보내므로 CI 에서는 지우고 npmjs 에서 받는다
+      - name: Remove local registry config
+        working-directory: ui-grid-react
+        run: rm -f .npmrc
       - name: Install dependencies
         working-directory: ui-grid-react
         run: pnpm install --frozen-lockfile
