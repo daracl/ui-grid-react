@@ -26,6 +26,12 @@ const treeItems = [
 
 // 옵션 안의 함수가 렌더링마다 새로 만들어지면 그리드를 다시 만들므로 컴포넌트 밖에 둔다.
 const treeOptions = { expandDepth: 3 };
+// 부서 자동완성: 입력한 글자가 들어 있는 항목을 추천한다. 목록에 없는 값도 입력할 수 있다.
+const teamEditRenderer = {
+  type: 'autocomplete',
+  listItem: { list: ['개발', '디자인', '영업', '인사', '재무'] },
+  autocomplete: { minLength: 0 },
+};
 const treeBody = (allowChangeParent: boolean) => ({
   rowMove: {
     enabled: true,
@@ -80,7 +86,7 @@ function App() {
         aside={{ rowCheckbox: { enabled: true } }}
       >
         <DaraGridColumn name="name" label="이름" width={180} editable editRenderer={{ type: 'text' }} />
-        <DaraGridColumn name="team" label="부서" width={160} sort />
+        <DaraGridColumn name="team" label="부서" width={160} sort editable editRenderer={teamEditRenderer} />
         <DaraGridColumn name="age" label="나이" width={100} align="right" sort />
       </DaraGrid>
       <footer>
@@ -89,7 +95,7 @@ function App() {
         {items.length}
         행 · 체크
         {checked.length}
-        행 · 이름 셀을 더블클릭해 편집하세요.
+        행 · 이름 셀을 더블클릭해 편집하세요. 부서 셀은 자동완성으로 편집합니다.
       </footer>
       <section className="example" aria-label="트리 행 이동">
         <h2>트리 행 이동</h2>
